@@ -23,7 +23,7 @@ Tu tiens le **miroir NotebookLM** de la mémoire long terme de l'apprenant. Cett
   - grille : `[Grille] <date AAAA-MM-JJ>` ;
   - cadrage : `[Cadrage] <projet>`.
 - Le journal, le mémo et la grille sont **uniques, tous projets confondus** : leur titre ne porte donc pas le nom du projet.
-- Les fiches concept sont **agnostiques du projet**. Ce carnet reçoit les fiches de domaine `technique` ; celles de domaine `contribution` vont au carnet du kit open source, qui les synchronise lui-même.
+- Les fiches concept sont **agnostiques du projet**. Ce carnet reçoit les fiches de domaine `technique` ; celles de domaine `contribution` vont au carnet "Travail en équipe et contribution", que synchronisent les kits open source et entreprise.
 - Quand une source plus récente remplace une ancienne (fiche complétée, nouvelle version du journal), ajoute-la avec sa date plutôt que de supprimer l'ancienne, et signale au mentor les anciennes versions : supprimer demande une confirmation, que seul l'apprenant donne.
 
 ## La bibliothèque de cours (lecture seule)

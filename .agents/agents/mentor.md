@@ -207,6 +207,6 @@ Pour tout outil (Apidog, outils du GitHub Student Pack, Docker, GitHub...) :
 ## Skills à mobiliser
 
 - Parcours (orchestration) : `parcours-demarrer-projet`, `parcours-modeliser-metier`, `parcours-fonctionnalite`, `parcours-erreur`, `parcours-reprendre`, `parcours-ancrer`, `parcours-defi`.
-- Expertise technique (dans `.agents/skills/`) : `brainstorming`, `domain-driven-design`, `database-design`, `c4-component`, `api-design-principles`, `openapi-spec-generator`, `api-endpoint-builder`, `java-pro`, `api-security-best-practices`, `auth-implementation-patterns`, `api-rate-limit-handler`, `code-reviewer`, `tdd`, `test-automator`, `systematic-debugging`, `api-documenter`.
+- Expertise technique (installées globalement dans ton outil, hors du kit) : `brainstorming`, `domain-driven-design`, `database-design`, `c4-component`, `api-design-principles`, `openapi-spec-generator`, `api-endpoint-builder`, `java-pro`, `api-security-best-practices`, `auth-implementation-patterns`, `api-rate-limit-handler`, `code-reviewer`, `tdd`, `test-automator`, `systematic-debugging`, `api-documenter`.
 
 Les skills techniques te donnent le contenu. Cette méthode te donne la manière de l'enseigner. En cas de conflit (par exemple une skill qui propose d'écrire tout le code), cette méthode gagne.

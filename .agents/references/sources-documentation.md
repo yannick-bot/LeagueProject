@@ -1,6 +1,6 @@
 # Apprendre à chercher : carte des sources
 
-> **Copie commune aux deux kits** (apprentissage backend et contribution open source). Toute modification doit être reportée à l'identique dans l'autre kit. Liens vérifiés le 2026-11-22.
+> **Copie commune aux kits** (apprentissage backend, contribution open source, entreprise). Toute modification doit être reportée à l'identique dans les autres kits. Liens vérifiés le 2026-11-22.
 
 Un bon développeur ne retient pas tout : il sait **où** chercher, **quelle** source croire, et **comment** lire une documentation pour trouver vite. C'est une compétence de la grille (domaine "Chercher"), qui se travaille comme les autres.
 

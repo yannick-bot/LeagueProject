@@ -39,8 +39,8 @@ Conçu nativement pour **Antigravity** (dossier `.agents/`), et utilisable depui
 │   ├── socle.md                   always_on        Garde-fou agent actif, langue, typographie, frontière du code
 │   ├── etat-projet.md             always_on        Où vit l'information (docs/, .memoire/)
 │   ├── pratiques-pro.md           always_on        Monorepo, flux Git / GitHub professionnel
-│   ├── journal-erreurs.md         always_on        Tri des erreurs, mémo, journal, récidives (copie commune aux deux kits)
-│   └── fiches-concept.md          glob             Format des fiches concept agnostiques (copie commune aux deux kits)
+│   ├── journal-erreurs.md         always_on        Tri des erreurs, mémo, journal, récidives (copie commune aux kits)
+│   └── fiches-concept.md          glob             Format des fiches concept agnostiques (copie commune aux kits)
 ├── skills/
 │   ├── parcours-demarrer-projet/  Cadrage : domaine, métier, périmètre, données, outils, stack, mise en place
 │   ├── parcours-modeliser-metier/ Cas d'usage, règles, invariants, états, puis DDD et BDD
@@ -48,19 +48,23 @@ Conçu nativement pour **Antigravity** (dossier `.agents/`), et utilisable depui
 │   ├── parcours-erreur/           Apprendre d'une erreur (débogage guidé)
 │   ├── parcours-reprendre/        Début de session : état + rappel actif
 │   ├── parcours-ancrer/           Fin de jalon : bilan, quiz, flashcards, grille
-│   ├── parcours-defi/             Défi sans indice pour atteindre "Maîtrisé"
-│   └── (27 skills techniques)     Expertise API, Spring, sécurité, tests, documentation
-└── references/
-    ├── domaines-metier.md         Parcours de domaines métier
-    ├── student-pack.md            Outils du GitHub Student Pack retenus
-    ├── sources-donnees.md         Data Dragon, apilayer, Blockchair...
-    ├── front-angular.md           Conventions du front généré
-    ├── sources-documentation.md   Apprendre à chercher : carte des sources (copie commune aux deux kits)
-    ├── outils/
-    │   ├── apidog.md              Guide d'introduction progressive à Apidog
-    │   └── debogueur-intellij.md  Débogueur d'IntelliJ IDEA, outil de base : quand le sortir, paliers (copie commune aux deux kits)
-    └── templates/                 cadrage, progression, bibliotheque, fiche-concept,
-                                   user-story, pull-request, adr
+│   └── parcours-defi/             Défi sans indice pour atteindre "Maîtrisé"
+├── references/
+│   ├── domaines-metier.md         Parcours de domaines métier
+│   ├── student-pack.md            Outils du GitHub Student Pack retenus
+│   ├── sources-donnees.md         Data Dragon, apilayer, Blockchair...
+│   ├── front-angular.md           Conventions du front généré
+│   ├── sources-documentation.md   Apprendre à chercher : carte des sources (copie commune aux kits)
+│   ├── outils/
+│   │   ├── apidog.md              Guide d'introduction progressive à Apidog
+│   │   └── debogueur-intellij.md  Débogueur d'IntelliJ IDEA, outil de base : quand le sortir, paliers (copie commune aux kits)
+│   └── templates/                 cadrage, progression, bibliotheque, fiche-concept,
+│                                  user-story, pull-request, adr
+└── adaptateurs/                   Fichiers à copier à la racine du projet selon ton outil
+    ├── AGENTS.md
+    ├── claude-code/               CLAUDE.md, .claude/skills/
+    ├── opencode/                  opencode.jsonc, .opencode/agents/
+    └── junie/                     .junie/playbook.md
 ```
 
 > Les workflows Antigravity (`.agents/workflows/`) étant dépréciés au profit des skills, les parcours sont écrits sous forme de skills.
@@ -101,18 +105,20 @@ Un dépôt Git personnel, distinct du projet, cloné à sa racine sous le nom `.
 
 - **En début de session** : `git -C .memoire pull`. **En fin de séance** : commit et push de `.memoire/` (l'apprenant tape les commandes ; un commit dans le projet n'enregistre pas la mémoire).
 - **Chercher dedans** : toujours en visant `.memoire/` explicitement. Les outils de recherche qui respectent les fichiers ignorés ne le voient pas quand on cherche dans tout le projet, sans le signaler.
-- **Copies communes** : `rules/journal-erreurs.md`, `rules/fiches-concept.md`, `references/templates/fiche-concept.md`, `references/sources-documentation.md` et `references/outils/debogueur-intellij.md` sont identiques dans les deux kits. Une modification se reporte dans l'autre kit.
+- **Copies communes** : `rules/journal-erreurs.md`, `rules/fiches-concept.md`, `references/templates/fiche-concept.md`, `references/sources-documentation.md` et `references/outils/debogueur-intellij.md` sont identiques dans tous les kits. Une modification se reporte dans les autres kits.
 
 ## Utilisation selon l'outil
 
-| Outil | Comment le kit est chargé |
-| :--- | :--- |
-| **Antigravity** (natif) | `.agents/` est lu directement. Sélectionne l'agent `mentor` dans le panneau `/agents`. |
-| **Claude Code** | `CLAUDE.md` à la racine importe `mentor.md` et les rules (`@.agents/...`). Les entrées de `.claude/skills/` renvoient vers `.agents/skills/`. |
-| **OpenCode** | `opencode.jsonc` charge les rules ; `.opencode/agents/` contient une **copie** du mentor et de l'archiviste. |
-| **Junie** | `.junie/playbook.md` renvoie vers les fichiers du kit. |
+| Outil | Ce qu'il faut copier à la racine du projet | Comment le kit est chargé |
+| :--- | :--- | :--- |
+| **Antigravity** (natif) | Rien | `.agents/` est lu directement. Sélectionne l'agent `mentor` dans le panneau `/agents`. |
+| **Claude Code** | Le contenu de `adaptateurs/claude-code/` (`CLAUDE.md` et `.claude/`) | `CLAUDE.md` importe `mentor.md` et les rules (`@.agents/...`) ; `.claude/skills/` renvoie vers `.agents/skills/`. |
+| **OpenCode** | Le contenu de `adaptateurs/opencode/` et `adaptateurs/AGENTS.md` | `opencode.jsonc` charge les rules ; `.opencode/agents/` contient une **copie** du mentor et de l'archiviste. |
+| **Junie** | Le contenu de `adaptateurs/junie/` | `.junie/playbook.md` renvoie vers les fichiers du kit. |
 
-**Attention aux copies** : quand `agents/mentor.md` ou `agents/archiviste.md` changent, il faut mettre à jour leurs copies dans `.opencode/agents/` (les autres adaptateurs renvoient vers le kit et suivent automatiquement).
+Dans `AGENTS.md` et `CLAUDE.md`, remplace `<Nom du projet>` par le nom du projet.
+
+**Attention aux copies** : quand `agents/mentor.md` ou `agents/archiviste.md` changent, mets à jour leurs copies dans `adaptateurs/opencode/.opencode/agents/`, puis recopie-les dans les projets qui utilisent OpenCode. De même, une nouvelle skill du kit demande un renvoi dans `adaptateurs/claude-code/.claude/skills/`.
 
 ## Démarrage
 
@@ -122,7 +128,9 @@ Un dépôt Git personnel, distinct du projet, cloné à sa racine sous le nom `.
 4. Demande de démarrer le projet : le mentor lance `parcours-demarrer-projet`.
 5. Ensuite, à chaque session : le mentor lance `parcours-reprendre`.
 
-## Skills techniques disponibles
+## Skills techniques
+
+Elles ne font **pas partie du kit** : elles sont installées globalement, dans le dossier de skills de ton outil (pour Antigravity, `~/.gemini/config/skills/`), et le mentor les mobilise quand elles sont disponibles. Celles qu'il utilise :
 
 | Domaine | Skills |
 | :--- | :--- |
