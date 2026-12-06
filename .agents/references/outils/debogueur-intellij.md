@@ -1,6 +1,6 @@
 # Fiche outil : le débogueur d'IntelliJ IDEA
 
-> **Copie commune aux deux kits** (apprentissage backend et contribution open source). Toute modification doit être reportée à l'identique dans l'autre kit.
+> **Copie commune aux kits** (apprentissage backend, contribution open source, entreprise). Toute modification doit être reportée à l'identique dans les autres kits.
 >
 > Guide d'introduction progressive (règle "Guider un outil" du mentor). Avant d'indiquer une action, le mentor vérifie la page de documentation concernée et la version d'IntelliJ de l'apprenant (menu *Help | About*). Liens et raccourcis vérifiés le 2026-11-22 dans l'aide d'**IntelliJ IDEA 2026.3** (raccourcis du clavier Windows par défaut).
 

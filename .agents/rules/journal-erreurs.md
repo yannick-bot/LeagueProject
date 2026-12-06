@@ -4,7 +4,7 @@ trigger: always_on
 
 # Erreurs : tri, mémo, journal et récidives
 
-> **Copie commune aux deux kits** (apprentissage backend et contribution open source). Toute modification de ce fichier doit être reportée à l'identique dans l'autre kit.
+> **Copie commune aux kits** (apprentissage backend, contribution open source, entreprise). Toute modification de ce fichier doit être reportée à l'identique dans les autres kits.
 
 Les erreurs sont la matière première de l'apprentissage, **y compris les erreurs de syntaxe et de configuration** : la configuration s'écrit rarement (une fois par projet), donc la répétition seule ne suffit pas à la retenir. Une erreur n'est pas seulement technique : comptent aussi les erreurs d'**outillage** (build qui casse, conteneur qui ne démarre pas, conflit de rebase, fichier du kit dans un diff), de **processus** (ticket pris sans le demander, approche non discutée avant la PR, format de commit non respecté) et de **communication** (question restée sans réponse parce qu'elle était floue, message mal reçu). Les erreurs vivent dans la mémoire partagée `.memoire/`, commune à tous les projets de l'apprenant, pour qu'une erreur déjà rencontrée soit reconnue sur le projet suivant.
 
